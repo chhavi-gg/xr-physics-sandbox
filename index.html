@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+  "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+} }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<section id="panel">
+  <h1>Physics Sandbox</h1>
+  <p id="help">Drag a block and let go to throw it. Drag empty space to look around.</p>
+  <div class="row" id="gravity" role="group" aria-label="Gravity"></div>
+  <div class="row">
+    <button id="scene">Next setup</button>
+    <button id="reset">Reset</button>
+    <button id="slow" aria-pressed="false">Slow motion</button>
+  </div>
+</section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
