@@ -17,7 +17,10 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.xr.enabled = true;
 $('view').append(renderer.domElement);
-document.body.append(VRButton.createButton(renderer, { optionalFeatures: ['hand-tracking'] }));
+// Only offer VR where a headset can use it.
+navigator.xr?.isSessionSupported('immersive-vr').then((ok) => {
+  if (ok) document.body.append(VRButton.createButton(renderer, { optionalFeatures: ['hand-tracking'] }));
+}).catch(() => {});
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#171c2b');
