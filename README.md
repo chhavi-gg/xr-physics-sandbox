@@ -22,7 +22,7 @@ Gravity can be Earth, Mars, Moon or none. Slow motion runs at one fifth of norma
 
 ## How it works
 
-![Read, pull, step, blend](docs/loop.svg)
+![Read the hand, pull the block, and let it fly when released](docs/how.jpg)
 
 **Held things are still solid.** The easy way to hold an object is to stick it to the hand. It then passes through everything. Here a held block is given the *speed* it needs to reach your hand, so it still pushes, bumps and gets stuck like a real one. See [`grab.js`](src/grab.js).
 
