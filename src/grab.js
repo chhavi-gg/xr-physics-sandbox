@@ -16,7 +16,7 @@ export class Grabber {
   }
 
   take(thing, position, rotation) {
-    if (!thing || thing.holder) return false;
+    if (!thing || thing.holder || thing.fixed) return false;
     this.held = thing;
     thing.holder = this;
     thing.body.allowSleep = false;
@@ -34,8 +34,14 @@ export class Grabber {
   }
 
   // Letting go needs no special throw code: the body keeps the velocity it had.
-  drop() {
+  // A mouse has no depth, so its flick is passed in as a ready-made velocity.
+  drop(flick) {
     if (!this.held) return;
+    if (flick && !this.held.leash) {
+      this.held.body.velocity.set(flick.x, flick.y, flick.z);
+      this.held.body.angularVelocity.setZero();
+    }
+    this.held.letGo = 0;
     this.held.body.allowSleep = true;
     this.held.holder = null;
     this.held = null;
@@ -43,7 +49,11 @@ export class Grabber {
 
   step() {
     if (!this.held) return;
-    const { body } = this.held;
+    const { body, leash } = this.held;
+    if (leash) { // something on a rope can only go as far as the rope lets it
+      const reach = this.target.distanceTo(leash.top);
+      if (reach > leash.length * 0.99) this.target.sub(leash.top).multiplyScalar((leash.length * 0.99) / reach).add(leash.top);
+    }
     const follow = 0.35 / STEP;
     body.velocity.set(
       (this.target.x - body.position.x) * follow,
