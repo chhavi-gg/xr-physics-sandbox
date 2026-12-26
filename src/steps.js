@@ -1,8 +1,8 @@
 // The game: one small task at a time. Units are metres and kilograms.
 // Each step builds its scene, then reports how far along the player is: [done, needed].
-const RED = '#ff6a4d', BLUE = '#4a8cff', YELLOW = '#ffc937', LIME = '#bfe82e', INK = '#20221f', WHITE = '#ffffff';
+const RED = '#d92323', BLUE = '#4a8cff', YELLOW = '#ffc937', GREEN = '#2fa86b', INK = '#101b33', WHITE = '#ffffff';
 const STAND = '#c3c8b6';
-const COLORS = [RED, YELLOW, BLUE, LIME, INK, WHITE];
+const COLORS = [RED, YELLOW, BLUE, GREEN, INK, WHITE];
 const Z = -1.5; // most things stand here, straight in front of you
 
 export const GRAVITY = { Earth: -9.81, Mars: -3.72, Moon: -1.62, None: 0 };
@@ -42,7 +42,7 @@ export const STEPS = [
   { name: 'Pick it up', goal: 'Put the ball in the box', how: 'Press the ball, carry it over the box, and let go.', learned: 'When you let go, gravity does the rest.',
     build(w) {
       table(w);
-      const ball = w.ball(0.09, [-0.5, 0.79, Z], RED, 0.6), box = w.bin([0.42, 0.7, Z], 0.36, LIME);
+      const ball = w.ball(0.09, [-0.5, 0.79, Z], RED, 0.6), box = w.bin([0.42, 0.7, Z], 0.36, GREEN);
       this.show = { from: [-0.5, 0.79, Z], to: [0.42, 1.1, Z] };
       return () => [Number(inside(ball, box)), 1];
     } },
@@ -76,7 +76,7 @@ export const STEPS = [
   { name: 'Through the ring', goal: 'Throw a ball through the ring', how: 'Point at the middle of the ring as you flick.', learned: 'A thrown ball always curves down a little, so aim a touch high.',
     build(w) {
       post(w, 0, 0.95, -1.7, 0.1);
-      const ring = w.ring([0, 1.22, -1.7], 0.25, LIME), balls = shelf(w);
+      const ring = w.ring([0, 1.22, -1.7], 0.25, GREEN), balls = shelf(w);
       let passed = 0;
       return () => {
         if (balls.some((b) => !b.holder && Math.hypot(b.body.position.x, b.body.position.y - ring.y, b.body.position.z - ring.z) < 0.18)) passed = 1;
@@ -147,14 +147,14 @@ export const STEPS = [
       shelf(w);
       return () => [blocks.filter((t) => t.body.position.distanceTo(t.start) > 0.08).length, 5];
     } },
-  { name: 'Seesaw', goal: 'Send the yellow block over the lime line', how: 'Drop the black ball on the raised end of the plank.', learned: 'A lever swaps a push at one end for a lift at the other.',
+  { name: 'Seesaw', goal: 'Send the yellow block over the green line', how: 'Drop the black ball on the raised end of the plank.', learned: 'A lever swaps a push at one end for a lift at the other.',
     build(w) {
       table(w, 1.9, 0.6);
       w.seesaw([0, 0.76, Z], [1.3, 0.05, 0.26], '#c9ccc2');
       const block = w.box([0.12, 0.12, 0.12], [-0.55, 0.86, Z], YELLOW, 0.12), ball = w.ball(0.12, [0.9, 0.621, -0.95], INK, 6, { roughness: 0.3 });
       w.box([0.26, 0.5, 0.26], [0.9, 0.25, -0.95], STAND, 0);
       block.awake = true;
-      w.line([0, 1.25, Z - 0.1], 1.5, LIME);
+      w.line([0, 1.25, Z - 0.1], 1.5, GREEN);
       this.show = { from: [0.9, 0.62, -0.95], to: [0.52, 1.5, Z] };
       let flew = 0;
       return () => { if (!block.holder && block.body.position.y > 1.25) flew = 1; return [flew, 1]; };

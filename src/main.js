@@ -22,8 +22,8 @@ navigator.xr?.isSessionSupported('immersive-vr').then((ok) => {
 }).catch(() => {});
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#f5f6f1');
-scene.fog = new THREE.Fog('#f5f6f1', 6, 13);
+scene.background = new THREE.Color('#f5f6f8');
+scene.fog = new THREE.Fog('#f5f6f8', 6, 13);
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.5;
 
@@ -41,10 +41,10 @@ key.shadow.normalBias = 0.012;
 key.shadow.radius = 5;
 scene.add(key, key.target);
 
-const ground = new THREE.Mesh(new THREE.CircleGeometry(16, 64), new THREE.MeshStandardMaterial({ color: '#dfe2d6', roughness: 0.95 }));
+const ground = new THREE.Mesh(new THREE.CircleGeometry(16, 64), new THREE.MeshStandardMaterial({ color: '#e3e6eb', roughness: 0.95 }));
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
-const grid = new THREE.GridHelper(24, 48, '#c3c8b7', '#d2d6c8');
+const grid = new THREE.GridHelper(24, 48, '#c5ccd6', '#d3d8e0');
 grid.position.y = 0.002;
 scene.add(ground, grid);
 
@@ -100,7 +100,7 @@ const guide = createGuide({
   slow: (on) => { speed = on ? 0.2 : 1; },
   gravity: (name) => physics.setGravity(name),
   add(kind) {
-    const x = (Math.random() - 0.5) * 0.9, color = ['#ff6a4d', '#4a8cff', '#ffc937', '#bfe82e'][Math.floor(Math.random() * 4)];
+    const x = (Math.random() - 0.5) * 0.9, color = ['#d92323', '#4a8cff', '#ffc937', '#2fa86b'][Math.floor(Math.random() * 4)];
     if (physics.things.size > 90) return guide.say('That is a lot of blocks. Try again to clear the table.');
     if (kind === 'ball') physics.ball(0.09, [x, 1.7, -1.5], color, 0.8);
     else if (kind === 'plank') physics.box([0.6, 0.05, 0.18], [x, 1.7, -1.5], color, 0.4);

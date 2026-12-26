@@ -13,7 +13,7 @@ export function createSign() {
   return {
     mesh,
     write(i, step, done = false) {
-      g.fillStyle = done ? '#d4f53c' : '#ffffff';
+      g.fillStyle = done ? '#fde8e8' : '#ffffff';
       g.fillRect(0, 0, 1280, 400);
       g.fillStyle = '#111111';
       g.textAlign = 'center';
