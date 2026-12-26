@@ -6,6 +6,14 @@ Learn how things move by playing. Pick things up, throw them and knock them down
 
 ![Two towers and a pyramid of coloured blocks on a table, with three steel balls in front](docs/tower.jpg)
 
+| Before you start | |
+| --- | --- |
+| **Who it's for** | Students, teachers and anyone who likes knocking things down |
+| **Know first** | Nothing to play. JavaScript to add a step |
+| **Why it matters** | You remember why a tower falls much better when you pushed it |
+| **At the end** | You have felt 18 ideas about weight, speed and balance, not only read them |
+| **Time and cost** | About 30 minutes to play, free. Works with or without a headset |
+
 | Start here | On the Moon | Wrecking ball |
 |---|---|---|
 | ![Carry, throw and look around](docs/start.jpg) | ![Blocks floating down slowly](docs/moon.jpg) | ![A hand shows where to press](docs/ball.jpg) |
@@ -51,6 +59,20 @@ In VR the goal is on a board in front of you, and the grip button starts the ste
 | 18 | The big one | Everything together |
 
 After that, **Free play** lets you add blocks, planks and balls and change the gravity.
+
+## Three ideas to try
+
+- **Easy:** Do the Moon step and explain to a friend why it looks slow.
+- **Medium:** Add one new step with its own goal.
+- **Harder:** Turn one lesson from a school book into three steps, and test them on a student.
+
+## Where this is used at work
+
+Learning and training designers build scenes like this, with a clear goal, small steps and instant feedback.
+
+## Next step
+
+Learn to grab and throw in [WebXR Lessons](https://github.com/chhavi-gg/webxr-lessons), or see the whole route in [the AR/VR path](https://github.com/chhavi-gg/xr-developer-roadmap).
 
 ## How it works
 
